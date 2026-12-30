@@ -1,9 +1,18 @@
-/* Soft white, dark green, coral */
+/* Cut paper: cream, ink and red. The title font (Bricolage Grotesque, SIL Open Font License) is in this folder. */
+@font-face { font-family: Paper; src: url(title.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
 :root {
-  --bg: #f6f4ee;
-  --surface: #ffffff;
-  --text: #17352b;
-  --muted: #52695f;
-  --accent: #c03d27;
-  --on-accent: #ffffff;
+  --bg: #f3ead8;
+  --surface: #fbf6ea;
+  --text: #22303a;
+  --muted: #505b63;
+  --accent: #a93f33;
+  --on-accent: #fbf6ea;
+  --font-title: Paper, system-ui, sans-serif;
+  --title-size: clamp(1.75rem, 8.2vw, 3rem);
+  --radius: 4px;
 }
+h1, h2 { letter-spacing: -.02em; }
+/* the second line is a strip of red paper */
+h1 em { width: fit-content; margin-top: .25rem; padding: .04em .32em .12em; font-size: .78em; white-space: nowrap; background: var(--accent); color: var(--on-accent); rotate: -1deg; box-shadow: 2px 5px 10px rgba(30, 15, 10, .28); }
+.join { box-shadow: 1px 4px 9px rgba(30, 15, 10, .28); }
+.price { border: 2px dashed var(--accent); }
