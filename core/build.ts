@@ -25,7 +25,7 @@ for (const problem of hardToRead(brand)) warn('theme.css', problem);
 for (const app of apps) {
   const dir = join(APPS, app.slug);
   for (const problem of hardToRead(app.theme)) warn(`apps/${app.slug}/theme.css`, problem);
-  for (const file of [app.media?.video, app.media?.poster, app.result?.image].filter(f => f !== undefined)) if (!existsSync(join(dir, file))) warn(`apps/${app.slug}`, `${file} is missing`);
+  for (const file of [app.media?.video, app.media?.poster, app.hero?.video, app.hero?.poster].filter(f => f !== undefined)) if (!existsSync(join(dir, file))) warn(`apps/${app.slug}`, `${file} is missing`);
   // Pictures, videos and fonts are published. The config and the theme are not.
   cpSync(dir, join(OUT, app.slug), {recursive: true, filter: f => !/\.(ts|css)$/.test(f)});
   write(app.slug, appPage(app));

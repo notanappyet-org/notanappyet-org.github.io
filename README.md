@@ -23,7 +23,7 @@ The folder name becomes the address. To add an app, touch only its folder.
 
 ## app.ts
 
-Data only, no HTML. `AppConfig` in `core/types.ts` lists every field, so the editor completes and checks them. Leave out `prices` to use the shared ones. `result` is a small picture (about 440 × 290) and two short lines, shown above the prices on phones.
+Data only, no HTML. `AppConfig` in `core/types.ts` lists every field, so the editor completes and checks them. Leave out `prices` to use the shared ones. `hero` is a square silent loop for the top of the page. Draw it on the theme's `--bg` colour and keep it under 2 MB.
 
 ## theme.css
 
@@ -33,14 +33,14 @@ Any rule you add wins over the core, without `!important`. A font file can sit i
 
 ## Rules built into the core
 
-- Every page says "not built yet" next to the prices. An app can't change that from its config.
+- Every page says "not built yet" next to the signup button and the prices. An app can't change that from its config.
 - `planned` is a launch price you really intend to charge, and people who join before launch really get the `founder` price.
 - No countdown, invented reviews, user numbers or places left.
 
 ## Form and counter
 
 - **Tally:** one form with email, one optional question, and three hidden fields named `app`, `price` and `phone`. The page fills them in; `phone` is `iphone`, `android` or `other` (a computer). Put its id in `tallyFormId`.
-- **GoatCounter:** put the part before `.goatcounter.com` in `goatCounterCode`. Price clicks appear as events such as `binder-scan-price-year`.
+- **GoatCounter:** put the part before `.goatcounter.com` in `goatCounterCode`. The signup button appears as the event `binder-scan-join`, price clicks as `binder-scan-price-year` and so on. In Tally, `price` is `none` when no price was picked.
 
 ## Publish
 

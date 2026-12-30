@@ -6,7 +6,7 @@ export default defineApp({
   accentLine: 'Every card, scanned.',
   intro: 'For Pokémon card collectors. Turn the pages once, and the app would list your cards for you.',
   media: {video: 'video.mp4', poster: 'poster.jpg', description: 'Animation: a phone films a card binder while a page turns, ticks off 34 cards, and shows them as a digital binder.'},
-  result: {image: 'result.jpg', lines: ['34 cards.', 'One video.']},
+  hero: {video: 'hero.mp4', poster: 'hero.jpg', description: 'Animation: a phone shows a digital binder of 34 cards, while five cards turn in front of it.'},
   steps: [
     {title: 'Film', text: 'Turn the pages, without stopping at every card.'},
     {title: 'Check', text: "Correct the few cards it isn't sure about."},

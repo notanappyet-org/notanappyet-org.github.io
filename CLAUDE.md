@@ -8,7 +8,7 @@ Static pages that test app ideas before anything is built. Read README.md for th
 
 ## Rules for the content
 
-- "Not built yet" stays visible next to the prices. Never add invented reviews, user numbers, countdowns, places left or download buttons.
+- "Not built yet" stays visible next to every signup button and the prices. Never add invented reviews, user numbers, countdowns, places left or download buttons.
 - The founder price is a promise, and the crossed-out price is always described as the planned launch price.
 - Say "would" for what an app does. Don't promise anything already known to be impossible.
 - No official card images, logos or claims of affiliation.
@@ -16,4 +16,4 @@ Static pages that test app ideas before anything is built. Read README.md for th
 
 ## Measuring
 
-GoatCounter counts visits and the first click on each price (`<app>-price-<id>`). Tally receives the hidden fields `app`, `price` and `phone`. Don't rename them.
+GoatCounter counts visits and the first click on the signup button (`<app>-join`) and on each price (`<app>-price-<id>`). Tally receives the hidden fields `app`, `price` and `phone`. Don't rename them.
