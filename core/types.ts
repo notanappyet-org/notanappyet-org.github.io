@@ -10,7 +10,9 @@ export interface AppConfig {
   /** Files placed in the same folder. Leave out until the video exists. */
   media?: {video: string; poster: string; /** What the video shows, for people who can't see it. */ description: string};
   /** Square silent loop at the top, drawn on the page's background colour so that it has no visible frame. */
-  hero?: {video: string; poster: string; description: string};
+  hero?: {video: string; poster: string; description: string; /** Small line below, for example where a number comes from. */ note?: string};
+  /** Small line above the footer links, for example "Not affiliated with ...". */
+  disclaimer?: string;
   steps: Step[];
   faq: Question[];
   /** Leave out to use the shared prices from site.ts. */

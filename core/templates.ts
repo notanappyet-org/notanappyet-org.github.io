@@ -24,19 +24,19 @@ ${site.goatCounterCode ? `<script data-goatcounter="https://${site.goatCounterCo
   const calm = '<p class="calm">App idea, not built yet. Free to join.</p>';
   const signup = (app: App) => `<dialog class="early" data-app="${app.slug}" aria-labelledby="early-title"><button type="button" class="close" aria-label="Close">&times;</button>
 <h2 id="early-title">Be first to try it</h2><p class="picked" hidden></p><p>The app isn't built yet, so there's nothing to pay. Leave your email for early access and the founder price. I'll only write about this app.</p>${form(app)}<p class="small"><a href="../privacy/" target="_blank" rel="noopener">What happens to your email</a></p></dialog>`;
-  const pricing = (app: App) => `<section class="pricing" id="prices"><h2>Prices</h2><p class="founder"><b>${esc(site.founder.label)}</b> ${esc(site.founder.note)}</p>
+  const pricing = (app: App) => `<section class="pricing" id="prices"><h2>What the app would cost</h2><p class="founder"><b>${esc(site.founder.label)}</b> ${esc(site.founder.note)}</p>
 <div class="prices">${each(app.prices ?? site.prices, p => `<button type="button" class="price" data-open="${esc(p.id)}"><s><span class="sr">Planned launch price: </span>${esc(p.planned)}</s><strong><span class="sr">Founder price: </span>${esc(p.founder)}</strong><span class="unit">${esc(p.unit)}</span><span class="go">Get this price</span></button>`)}</div>
 <p class="calm">Not built yet. Nothing to pay today.</p><p class="small">Crossed-out: planned launch prices, in US dollars.</p></section>`;
   const appPage = (app: App) => shell({
     title: `${app.title} ${app.accentLine}`, description: `${app.intro} App idea, not built yet.`, theme: app.theme,
     path: `${app.slug}/`, image: app.media && `${app.slug}/${app.media.poster}`, script: clientJs,
     body: `<main><div class="hero"><div><h1>${esc(app.title)} <em>${esc(app.accentLine)}</em></h1><p class="lead">${esc(app.intro)}</p>${join}${calm}</div>
-${app.hero ? `<video class="loop" src="${esc(app.hero.video)}" poster="${esc(app.hero.poster)}" width="760" height="760" autoplay muted loop playsinline aria-label="${esc(app.hero.description)}"></video>` : ''}</div>
+${app.hero ? `<div class="show"><video class="loop" src="${esc(app.hero.video)}" poster="${esc(app.hero.poster)}" width="760" height="760" autoplay muted loop playsinline aria-label="${esc(app.hero.description)}"></video>${app.hero.note ? `<p class="small">${esc(app.hero.note)}</p>` : ''}</div>` : ''}</div>
 <section class="how"><div><h2>How it would work</h2><ol>${each(app.steps, s => `<li><b>${esc(s.title)}</b><span>${esc(s.text)}</span></li>`)}</ol></div>
 ${app.media ? `<video class="film" src="${esc(app.media.video)}" poster="${esc(app.media.poster)}" controls muted loop playsinline preload="none" aria-label="${esc(app.media.description)}"></video>` : ''}</section>
 ${pricing(app)}
 <section class="faq"><h2>Questions</h2>${each(app.faq, q => `<details><summary>${esc(q.question)}</summary><p>${esc(q.answer)}</p></details>`)}</section>
-<section class="last"><h2>Want it to exist?</h2>${join}${calm}</section></main>
+<section class="last"><h2>Want it to exist?</h2>${join}${calm}</section>${app.disclaimer ? `<p class="small legal">${esc(app.disclaimer)}</p>` : ''}</main>
 <div class="bar" hidden><p>App idea.<br>Not built yet.</p>${join}</div>${signup(app)}`,
   });
   const homePage = (apps: App[], theme: Theme) => shell({
