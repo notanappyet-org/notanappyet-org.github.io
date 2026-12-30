@@ -9,6 +9,7 @@ export function createTemplates(site: SiteConfig, baseCss: string, clientJs: str
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="${theme.colors.bg}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${site.siteUrl}/${path}"><meta property="og:image" content="${site.siteUrl}/${image}">
+<link rel="canonical" href="${site.siteUrl}/${path}">
 <link rel="icon" href="${root}profile.png"><style>@layer base{${baseCss.replaceAll('ROOT', root)}}
 ${theme.css}</style></head><body><div class="wrap">
 <header><img src="${root}profile.png" alt="" width="36" height="36"><a href="${root || './'}">${esc(site.brand)}</a></header>

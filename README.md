@@ -42,6 +42,8 @@ Any rule you add wins over the core, without `!important`. A font file can sit i
 - **Tally:** one form with email, one optional question, and three hidden fields named `app`, `price` and `phone`. The page fills them in; `phone` is `iphone`, `android` or `other` (a computer). Put its id in `tallyFormId`.
 - **GoatCounter:** put the part before `.goatcounter.com` in `goatCounterCode`. The signup button appears as the event `binder-scan-join`, price clicks as `binder-scan-price-year` and so on. In Tally, `price` is `none` when no price was picked.
 
+In each profile, link to the app you are posting about and name the platform: `/binder-scan/?campaign=tiktok`, `instagram` or `youtube`. GoatCounter lists them under Campaigns, and the canonical address keeps them counted as one page.
+
 ## Publish
 
 Push to the GitHub repository `notanappyet-org.github.io` and set Pages to use GitHub Actions. The workflow checks, builds and publishes.
