@@ -31,15 +31,17 @@ ol b{font-size:1.15rem;font-weight:600}ol span{color:var(--muted)}
 .small{color:var(--muted);font-size:.95rem;margin-top:.8rem}
 .early{background:var(--surface);border-radius:calc(var(--radius) + 4px);padding:1.3rem 1.15rem;margin-top:1.1rem;outline:0}.early[hidden]{display:none}
 .early h2{font-size:1.45rem;margin-bottom:.6rem}.early p{color:var(--muted);margin-bottom:1rem}
-.early iframe{width:100%;border:0;min-height:18rem;display:block}
+/* Tally has one colour theme for the whole form, so it always sits on white, whatever the app's theme. */
+.form{background:#fff;border-radius:calc(var(--radius) - 2px);padding:1.1rem 1rem .4rem}
+.early iframe{width:100%;border:0;display:block;color-scheme:light}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .todo{border:2px dashed var(--accent);border-radius:calc(var(--radius) - 2px);padding:1.2rem;color:var(--text)!important;margin:0!important}
-details{border-top:1px solid color-mix(in srgb,var(--text) 18%,transparent);padding:.95rem 0}
-summary{font-weight:600;cursor:pointer}details p{color:var(--muted);margin-top:.5rem;max-width:42rem}
+details{border-top:1px solid color-mix(in srgb,var(--text) 18%,transparent);padding:.35rem 0}
+summary{font-weight:600;cursor:pointer;padding:.6rem 0}details p{color:var(--muted);margin-top:.5rem;max-width:42rem}
 .cards{display:grid;gap:1.25rem;padding:0 0 3rem}
 .card{background:var(--bg);color:var(--text);border-radius:calc(var(--radius) + 6px);padding:1.4rem;text-decoration:none;display:block}
 .card h2{margin:0}.card em{font-style:normal;color:var(--accent);display:block}.card p{margin-top:.6rem}
-footer{padding:2rem 0 3rem;color:var(--muted);font-size:.97rem}footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-bottom:.8rem}footer nav a{padding:.35rem 0}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.97rem}footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-bottom:.8rem}footer nav a{padding:.7rem 0}
 @media(min-width:48rem){.intro{padding:2rem 0 4rem}.hero{grid-template-columns:1.25fr 1fr;align-items:start;padding:2rem 0 4rem}ol{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr 1fr}}
 
 .intro{padding:1rem 0 3rem}.prose{max-width:42rem}.prose h1{margin:1rem 0 1.2rem}.prose p{margin-bottom:1rem}

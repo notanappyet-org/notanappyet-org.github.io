@@ -5,7 +5,7 @@ export default defineSite({
   tagline: "App ideas that don't exist yet. Tell me which one I should build.",
   siteUrl: 'https://notanappyet-org.github.io',
   tallyFormId: 'VpVMVa',
-  goatCounterCode: '',
+  goatCounterCode: 'notanappyet',
   contactEmail: '',
   founder: {label: 'Founder price', note: 'Only for people who join before launch.'},
   prices: [

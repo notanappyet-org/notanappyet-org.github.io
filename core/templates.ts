@@ -18,7 +18,7 @@ ${site.goatCounterCode ? `<script data-goatcounter="https://${site.goatCounterCo
   };
   // The form loads only after a price click, and receives the app name, the chosen price and the phone type.
   const form = (app: App) => site.tallyFormId
-    ? `<iframe data-src="https://tally.so/embed/${site.tallyFormId}?hideTitle=1&transparentBackground=1&dynamicHeight=1&app=${app.slug}" title="Early access to ${esc(app.name)}"></iframe><script src="https://tally.so/widgets/embed.js" async></script>`
+    ? `<div class="form"><iframe height="208" data-form="https://tally.so/embed/${site.tallyFormId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&app=${app.slug}" title="Early access to ${esc(app.name)}"></iframe></div><script src="https://tally.so/widgets/embed.js" async></script>`
     : `<p class="todo">The signup form goes here once <b>tallyFormId</b> is filled in.</p>`;
   const offer = (app: App) => `<div class="offer" data-app="${app.slug}"><p class="founder"><b>${esc(site.founder.label)}</b> ${esc(site.founder.note)}</p>
 <div class="prices">${each(app.prices ?? site.prices, p => `<button type="button" class="price" data-price="${esc(p.id)}" aria-expanded="false" aria-controls="early"><s><span class="sr">Planned launch price: </span>${esc(p.planned)}</s><strong><span class="sr">Founder price: </span>${esc(p.founder)}</strong><span>${esc(p.unit)}</span></button>`)}</div>
@@ -28,7 +28,7 @@ ${site.goatCounterCode ? `<script data-goatcounter="https://${site.goatCounterCo
     title: `${app.title} ${app.accentLine}`, description: `${app.intro} App idea, not built yet.`, theme: app.theme,
     path: `${app.slug}/`, image: app.media && `${app.slug}/${app.media.poster}`, script: clientJs,
     body: `<main><div class="hero"><div><p class="status">App idea. Not built yet.</p><h1>${esc(app.title)} <em>${esc(app.accentLine)}</em></h1><p class="lead">${esc(app.intro)}</p>${offer(app)}</div>
-${app.media ? `<video class="film" src="${esc(app.media.video)}" poster="${esc(app.media.poster)}" controls muted loop playsinline preload="metadata" aria-label="Animation of the ${esc(app.name)} idea"></video>` : ''}</div>
+${app.media ? `<video class="film" src="${esc(app.media.video)}" poster="${esc(app.media.poster)}" controls muted loop playsinline preload="metadata" aria-label="${esc(app.media.description)}"></video>` : ''}</div>
 <section class="steps"><h2>How it would work</h2><ol>${each(app.steps, s => `<li><b>${esc(s.title)}</b><span>${esc(s.text)}</span></li>`)}</ol></section>
 <section class="faq"><h2>Questions</h2>${each(app.faq, q => `<details><summary>${esc(q.question)}</summary><p>${esc(q.answer)}</p></details>`)}</section></main>`,
   });

@@ -8,7 +8,7 @@ export interface AppConfig {
   accentLine: string;
   intro: string;
   /** Files placed in the same folder. Leave out until the video exists. */
-  media?: {video: string; poster: string};
+  media?: {video: string; poster: string; /** What the video shows, for people who can't see it. */ description: string};
   steps: Step[];
   faq: Question[];
   /** Leave out to use the shared prices from site.ts. */
