@@ -21,16 +21,17 @@ ${site.goatCounterCode ? `<script data-goatcounter="https://${site.goatCounterCo
     ? `<div class="form"><iframe height="208" data-form="https://tally.so/embed/${site.tallyFormId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&app=${app.slug}" title="Early access to ${esc(app.name)}"></iframe></div><script src="https://tally.so/widgets/embed.js" async></script>`
     : `<p class="todo">The signup form goes here once <b>tallyFormId</b> is filled in.</p>`;
   const offer = (app: App) => `<div class="offer" data-app="${app.slug}"><p class="founder"><b>${esc(site.founder.label)}</b> ${esc(site.founder.note)}</p>
-<div class="prices">${each(app.prices ?? site.prices, p => `<button type="button" class="price" data-price="${esc(p.id)}" aria-expanded="false" aria-controls="early"><s><span class="sr">Planned launch price: </span>${esc(p.planned)}</s><strong><span class="sr">Founder price: </span>${esc(p.founder)}</strong><span>${esc(p.unit)}</span></button>`)}</div>
-<p class="small">App idea, not built yet. Crossed-out prices are the planned launch prices, in US dollars.</p>
-<div class="early" id="early" tabindex="-1" hidden><h2>Not built yet, so nothing to pay.</h2><p>Thanks, your click helps me decide what to build. Leave your email if you want early access and the founder price. I'll only write about this app.</p>${form(app)}</div></div>`;
+<div class="prices">${each(app.prices ?? site.prices, p => `<button type="button" class="price" data-price="${esc(p.id)}" aria-expanded="false" aria-controls="early"><s><span class="sr">Planned launch price: </span>${esc(p.planned)}</s><strong><span class="sr">Founder price: </span>${esc(p.founder)}</strong><span class="unit">${esc(p.unit)}</span><span class="go">Get this price</span></button>`)}</div>
+<p class="calm">Not built yet. Nothing to pay today.</p><p class="small">Crossed-out: planned launch prices, in US dollars.</p>
+<div class="early" id="early" tabindex="-1" hidden><h2 class="picked">You picked the founder price.</h2><p>The app isn't built yet, so there's nothing to pay. Leave your email to get early access and keep this price. I'll only write about this app.</p>${form(app)}<p class="small"><a href="../privacy/" target="_blank" rel="noopener">What happens to your email</a></p></div></div>`;
   const appPage = (app: App) => shell({
     title: `${app.title} ${app.accentLine}`, description: `${app.intro} App idea, not built yet.`, theme: app.theme,
     path: `${app.slug}/`, image: app.media && `${app.slug}/${app.media.poster}`, script: clientJs,
-    body: `<main><div class="hero"><div><p class="status">App idea. Not built yet.</p><h1>${esc(app.title)} <em>${esc(app.accentLine)}</em></h1><p class="lead">${esc(app.intro)}</p>${offer(app)}</div>
+    body: `<main><div class="hero"><div><p class="status">App idea. Not built yet.</p><h1>${esc(app.title)} <em>${esc(app.accentLine)}</em></h1><p class="lead">${esc(app.intro)}</p>${app.result ? `<div class="result"><img src="${esc(app.result.image)}" alt="" width="440" height="290"><p>${esc(app.result.lines[0])} <em>${esc(app.result.lines[1])}</em></p></div>` : ''}${offer(app)}</div>
 ${app.media ? `<video class="film" src="${esc(app.media.video)}" poster="${esc(app.media.poster)}" controls muted loop playsinline preload="metadata" aria-label="${esc(app.media.description)}"></video>` : ''}</div>
 <section class="steps"><h2>How it would work</h2><ol>${each(app.steps, s => `<li><b>${esc(s.title)}</b><span>${esc(s.text)}</span></li>`)}</ol></section>
-<section class="faq"><h2>Questions</h2>${each(app.faq, q => `<details><summary>${esc(q.question)}</summary><p>${esc(q.answer)}</p></details>`)}</section></main>`,
+<section class="faq"><h2>Questions</h2>${each(app.faq, q => `<details><summary>${esc(q.question)}</summary><p>${esc(q.answer)}</p></details>`)}</section></main>
+<div class="bar" hidden><p><b>${esc(site.founder.label)}</b> Not built yet</p><button type="button">See prices</button></div>`,
   });
   const homePage = (apps: App[], theme: Theme) => shell({
     title: site.brand, description: site.tagline, theme, path: '',

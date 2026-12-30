@@ -7,7 +7,7 @@ export default defineSite({
   tallyFormId: 'VpVMVa',
   goatCounterCode: 'notanappyet',
   contactEmail: '',
-  founder: {label: 'Founder price', note: 'Only for people who join before launch.'},
+  founder: {label: 'Founder price', note: 'If you join before launch'},
   prices: [
     {id: 'year', planned: '$30', founder: '$20', unit: 'a year'},
     {id: 'once', planned: '$60', founder: '$40', unit: 'once, forever'},

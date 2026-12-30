@@ -9,6 +9,8 @@ export interface AppConfig {
   intro: string;
   /** Files placed in the same folder. Leave out until the video exists. */
   media?: {video: string; poster: string; /** What the video shows, for people who can't see it. */ description: string};
+  /** The result, in one small picture and two short lines. Shown above the prices on phones. */
+  result?: {image: string; lines: [string, string]};
   steps: Step[];
   faq: Question[];
   /** Leave out to use the shared prices from site.ts. */

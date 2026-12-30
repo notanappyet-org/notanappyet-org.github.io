@@ -21,13 +21,21 @@
     window.Tally?.loadEmbeds?.();
     setTimeout(() => { if (!fresh.getAttribute('src')) fresh.src = url; }, window.Tally ? 800 : 0);
   };
+  // Phones only (see base.css): a bar that leads back to the prices once they have scrolled away. Not counted as a price click.
+  const bar = document.querySelector('.bar'), prices = offer.querySelector('.prices');
+  let away = false;
+  const updateBar = () => { bar.hidden = !away || !box.hidden; };
+  new IntersectionObserver(([entry]) => { away = !entry.isIntersecting && entry.boundingClientRect.bottom < 0; updateBar(); }).observe(prices);
+  const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  bar.querySelector('button').addEventListener('click', () => { buttons[0].focus({preventScroll: true}); offer.scrollIntoView({behavior: smooth, block: 'center'}); });
   buttons.forEach(button => button.addEventListener('click', () => {
     const {price} = button.dataset, {app} = offer.dataset;
     buttons.forEach(b => b.setAttribute('aria-expanded', String(b === button)));
     if (counted && !seen.has(price)) { seen.add(price); waiting.push({path: `${app}-price-${price}`, title: `${app} price click`, event: true}); send(); }
-    box.hidden = false;
+    box.querySelector('.picked').textContent = `You picked ${button.querySelector('strong').lastChild.textContent} ${button.querySelector('.unit').textContent}.`;
+    box.hidden = false; updateBar();
     showForm(price);
     box.focus({preventScroll: true});
-    box.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest'});
+    box.scrollIntoView({behavior: smooth, block: 'nearest'});
   }));
 })();

@@ -10,7 +10,7 @@
   --font-title: Lilita, system-ui, sans-serif;
   --font-text: Fredoka, system-ui, sans-serif;
   --radius: 16px;
-  --title-size: clamp(2.3rem, 9vw, 3.3rem);
+  --title-size: clamp(1.9rem, 9vw, 3.3rem);
   */
 }
 /* Any rule written here wins over core/base.css, for example:

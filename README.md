@@ -23,7 +23,7 @@ The folder name becomes the address. To add an app, touch only its folder.
 
 ## app.ts
 
-Data only, no HTML. `AppConfig` in `core/types.ts` lists every field, so the editor completes and checks them. Leave out `prices` to use the shared ones.
+Data only, no HTML. `AppConfig` in `core/types.ts` lists every field, so the editor completes and checks them. Leave out `prices` to use the shared ones. `result` is a small picture (about 440 × 290) and two short lines, shown above the prices on phones.
 
 ## theme.css
 
