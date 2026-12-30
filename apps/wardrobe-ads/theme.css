@@ -1,0 +1,9 @@
+/* Soft white, dark green, coral */
+:root {
+  --bg: #f6f4ee;
+  --surface: #ffffff;
+  --text: #17352b;
+  --muted: #52695f;
+  --accent: #c03d27;
+  --on-accent: #ffffff;
+}

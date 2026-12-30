@@ -1,0 +1,9 @@
+/* Home and privacy pages */
+:root {
+  --bg: #ffc52e;
+  --surface: #ffd970;
+  --text: #1b2350;
+  --muted: #343a5c;
+  --accent: #1b2350;
+  --on-accent: #ffffff;
+}

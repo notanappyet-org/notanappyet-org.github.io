@@ -1,0 +1,47 @@
+# App pages
+
+One shared core, and one small folder per app idea.
+
+    core/                 the common piece: layout, form, price clicks, checks
+    site.ts               shared data: brand, accounts, form, counter, default prices
+    theme.css             colours of the home and privacy pages
+    apps/binder-scan/
+      app.ts              the words, steps, questions and prices of this app
+      theme.css           its colours, and any styling change
+      video.mp4, poster.jpg
+
+## Commands
+
+Node 22.18 or later.
+
+    npm run new -- my-app   # creates apps/my-app from the starter
+    npm run preview         # builds ./site, drafts included
+    npm run build           # builds ./site with the apps marked live: true
+    npm install && npm run check   # type check
+
+The folder name becomes the address. To add an app, touch only its folder.
+
+## app.ts
+
+Data only, no HTML. `AppConfig` in `core/types.ts` lists every field, so the editor completes and checks them. Leave out `prices` to use the shared ones.
+
+## theme.css
+
+Six colours are required: `--bg`, `--surface`, `--text`, `--muted`, `--accent`, `--on-accent`. The build warns when two of them are hard to read together. `--font-title`, `--font-text`, `--radius` and `--title-size` are optional.
+
+Any rule you add wins over the core, without `!important`. A font file can sit in the app's folder. If two apps need the same change, move it to the core as an option.
+
+## Rules built into the core
+
+- Every page says "not built yet" next to the prices. An app can't change that from its config.
+- `planned` is a launch price you really intend to charge, and people who join before launch really get the `founder` price.
+- No countdown, invented reviews, user numbers or places left.
+
+## Form and counter
+
+- **Tally:** one form with email, one optional question, and three hidden fields named `app`, `price` and `phone`. The page fills them in; `phone` is `iphone`, `android` or `other` (a computer). Put its id in `tallyFormId`.
+- **GoatCounter:** put the part before `.goatcounter.com` in `goatCounterCode`. Price clicks appear as events such as `binder-scan-price-year`.
+
+## Publish
+
+Push to the GitHub repository `notanappyet-org.github.io` and set Pages to use GitHub Actions. The workflow checks, builds and publishes.

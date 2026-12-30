@@ -1,0 +1,45 @@
+/** Everything one app page can change. The layout, the form and the honesty wording live in core/. */
+export interface AppConfig {
+  /** false keeps the page hidden, except with `npm run preview`. */
+  live: boolean;
+  name: string;
+  /** Headline: first line, then the line in the accent colour. */
+  title: string;
+  accentLine: string;
+  intro: string;
+  /** Files placed in the same folder. Leave out until the video exists. */
+  media?: {video: string; poster: string};
+  steps: Step[];
+  faq: Question[];
+  /** Leave out to use the shared prices from site.ts. */
+  prices?: Price[];
+}
+export interface Step {title: string; text: string}
+export interface Question {question: string; answer: string}
+export interface Price {
+  /** Used in the statistics, for example "year". Lowercase letters, digits and dashes. */
+  id: string;
+  /** Launch price you really plan to charge. Shown crossed out, always described as "planned". */
+  planned: string;
+  founder: string;
+  unit: string;
+}
+export interface SiteConfig {
+  brand: string;
+  tagline: string;
+  siteUrl: string;
+  tallyFormId: string;
+  goatCounterCode: string;
+  contactEmail: string;
+  founder: {label: string; note: string};
+  prices: Price[];
+  social: Record<string, string>;
+}
+/** An app with what the build adds: its folder name and its theme. */
+export interface App extends AppConfig {slug: string; theme: Theme}
+export interface Theme {css: string; colors: Record<ColorName, string>}
+export const COLOR_NAMES = ['bg', 'surface', 'text', 'muted', 'accent', 'on-accent'] as const;
+export type ColorName = (typeof COLOR_NAMES)[number];
+// These two only give you autocomplete and type checks.
+export const defineApp = (config: AppConfig): AppConfig => config;
+export const defineSite = (config: SiteConfig): SiteConfig => config;

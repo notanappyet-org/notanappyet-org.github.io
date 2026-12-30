@@ -1,0 +1,9 @@
+/* Near-black, warm, one yellow accent */
+:root {
+  --bg: #14110f;
+  --surface: #221c17;
+  --text: #ffffff;
+  --muted: #c9bfb4;
+  --accent: #ffc52e;
+  --on-accent: #1a1408;
+}

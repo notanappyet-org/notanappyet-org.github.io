@@ -1,0 +1,18 @@
+/* The six colours are required. */
+:root {
+  --bg: #ffffff;
+  --surface: #f1f3f6;
+  --text: #1a1d24;
+  --muted: #525a68;
+  --accent: #2456c9;
+  --on-accent: #ffffff;
+  /* Optional, shown with their default values:
+  --font-title: Lilita, system-ui, sans-serif;
+  --font-text: Fredoka, system-ui, sans-serif;
+  --radius: 16px;
+  --title-size: clamp(2.3rem, 9vw, 3.3rem);
+  */
+}
+/* Any rule written here wins over core/base.css, for example:
+.film { border-radius: 0; }
+*/
