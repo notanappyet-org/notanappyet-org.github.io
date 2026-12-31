@@ -23,7 +23,7 @@ The folder name becomes the address. To add an app, touch only its folder.
 
 ## app.ts
 
-Data only, no HTML. `AppConfig` in `core/types.ts` lists every field, so the editor completes and checks them. Leave out `prices` to use the shared ones. `hero` is a square silent loop for the top of the page. Draw it on the theme's `--bg` colour and keep it under 2 MB.
+Data only, no HTML. `AppConfig` in `core/types.ts` lists every field, so the editor completes and checks them. Leave out `prices` to use the shared ones. A price can have a `name` and an `includes` list when the plans differ. `hero` is a square silent loop for the top of the page. Draw it on the theme's `--bg` colour and keep it under 2 MB.
 
 ## theme.css
 

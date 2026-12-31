@@ -27,6 +27,10 @@ export interface Price {
   planned: string;
   founder: string;
   unit: string;
+  /** Name of the plan, for example "Basic". Only needed when the plans differ. */
+  name?: string;
+  /** What the plan would include, in a few words each. The plans then stack on a phone. */
+  includes?: string[];
 }
 export interface SiteConfig {
   brand: string;

@@ -26,7 +26,7 @@
     const id = button.dataset.open, isPrice = id !== 'join';
     count(isPrice ? `price-${id}` : 'join');
     picked.hidden = !isPrice;
-    if (isPrice) picked.textContent = `You picked ${button.querySelector('strong').lastChild.textContent} ${button.querySelector('.unit').textContent}.`;
+    if (isPrice) picked.textContent = `You picked ${button.dataset.name ? `${button.dataset.name}, ` : ''}${button.querySelector('strong').lastChild.textContent} ${button.querySelector('.unit').textContent}.`;
     box.showModal();
     // Looking at the general signup after picking a price keeps that price.
     if (isPrice || !shown) showForm(isPrice ? id : 'none');
