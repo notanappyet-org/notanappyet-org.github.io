@@ -13,7 +13,7 @@ export default defineApp({
     {id: 'basic', name: 'Basic', planned: '$8', founder: '$5', unit: 'a month', includes: ['100 items a month', 'Asks for the label, the flaws and clearer shots', 'Writes the listing and picks the photos', 'Price range when it knows the item']},
     {id: 'plus', name: 'Plus', planned: '$15', founder: '$10', unit: 'a month', includes: ['Everything in Basic', 'Looks at your close-ups and points out possible flaws, on up to 60 items a month']},
   ],
-  free: 'It would include 5 items a month, with everything in Basic.',
+  free: 'It would include 3 items a month, with everything in Basic.',
   steps: [
     {title: 'Film', text: 'A few seconds for each item, all in one go. The app would ask while you film: “Show me the label.” “Any flaw? Closer.”'},
     {title: 'Check', text: 'Correct the details. If the label or model is readable, you would also see a price range.'},
@@ -21,10 +21,10 @@ export default defineApp({
   ],
   faq: [
     {question: 'What is the difference between Basic and Plus?', answer: 'Basic would ask you to show the flaws you know about. Plus would also look at your close-ups and tell you what a buyer may notice, like a stain or tape on a corner.'},
-    {question: 'Would there be a free version?', answer: 'Yes. 5 items a month, with everything in Basic, so you can see if it works for you before you pay.'},
+    {question: 'Would there be a free version?', answer: 'Yes. 3 items a month, with everything in Basic, so you can see if it works for you before you pay.'},
     {question: 'Would Plus find every flaw?', answer: "No. It would miss some, and it can't see what you don't film. You would always check the item yourself."},
     {question: 'Where would the price range come from?', answer: 'From similar items for sale online. Those are asking prices, not sales, and they would only show when the app can identify the item. You would set your own price.'},
-    {question: 'What if I only have one pile to sell?', answer: 'The free plan would cover 5 items. For more, you could pay for one month, then cancel.'},
+    {question: 'What if I only have one pile to sell?', answer: 'The free plan would cover 3 items a month. For more, you could pay for one month, then cancel.'},
     {question: 'Why is there a monthly limit?', answer: 'Because every listing costs money to write. The limits could still change a little before launch, and you would see them before you pay.'},
     {question: 'Which marketplaces would it work with?', answer: 'Any of them: you would copy the text and the photos, and paste them yourself.'},
     {question: 'Would it post the listings for me?', answer: 'Not planned.'},
