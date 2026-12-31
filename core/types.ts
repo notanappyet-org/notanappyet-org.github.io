@@ -17,6 +17,8 @@ export interface AppConfig {
   faq: Question[];
   /** Leave out to use the shared prices from site.ts. */
   prices?: Price[];
+  /** What the free plan would include, for example "5 items a month". Shown under the prices, not as a button, so that price clicks only count people who would pay. */
+  free?: string;
 }
 export interface Step {title: string; text: string}
 export interface Question {question: string; answer: string}
